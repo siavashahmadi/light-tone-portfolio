@@ -19,6 +19,6 @@ const { name, description, tech, url, image, reverse = false } = Astro.props;
     <a href={url} class="project-slab__link">view project &rarr;</a>
   </div>
   <div class="project-slab__image">
-    <img src={image} alt={`${name} screenshot`} loading="lazy" />
+    <img src={image} alt={`${name} screenshot`} loading="lazy" onerror="this.style.display='none'" />
   </div>
 </article>

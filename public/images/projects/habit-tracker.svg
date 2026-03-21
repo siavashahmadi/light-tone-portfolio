@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#F2EDE5"/>
+  <!-- Circular progress shapes -->
+  <circle cx="520" cy="380" r="100" stroke="#1C1917" stroke-width="3" opacity="0.06" fill="none"/>
+  <circle cx="520" cy="380" r="100" stroke="#D4775B" stroke-width="3" opacity="0.12" fill="none" stroke-dasharray="220 410" stroke-linecap="round"/>
+  <circle cx="680" cy="420" r="60" stroke="#1C1917" stroke-width="2" opacity="0.05" fill="none"/>
+  <circle cx="680" cy="420" r="60" stroke="#1C1917" stroke-width="2" opacity="0.08" fill="none" stroke-dasharray="260 120" stroke-linecap="round"/>
+  <!-- Small chart bars -->
+  <rect x="440" y="550" width="24" height="60" rx="2" fill="#1C1917" opacity="0.05"/>
+  <rect x="480" y="530" width="24" height="80" rx="2" fill="#1C1917" opacity="0.06"/>
+  <rect x="520" y="540" width="24" height="70" rx="2" fill="#D4775B" opacity="0.08"/>
+  <rect x="560" y="520" width="24" height="90" rx="2" fill="#1C1917" opacity="0.05"/>
+  <rect x="600" y="550" width="24" height="60" rx="2" fill="#1C1917" opacity="0.04"/>
+  <!-- Project name -->
+  <text x="600" y="740" text-anchor="middle" font-family="monospace" font-size="14" fill="#A8A29E" letter-spacing="0.1em">HABIT TRACKER</text>
+</svg>

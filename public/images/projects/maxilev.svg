@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#F2EDE5"/>
+  <!-- Abstract platform UI shapes -->
+  <rect x="380" y="260" width="440" height="30" rx="2" fill="#1C1917" opacity="0.06"/>
+  <rect x="380" y="310" width="200" height="160" rx="2" fill="#1C1917" opacity="0.05"/>
+  <rect x="600" y="310" width="220" height="160" rx="2" fill="#D4775B" opacity="0.08"/>
+  <rect x="380" y="490" width="440" height="24" rx="2" fill="#1C1917" opacity="0.04"/>
+  <rect x="380" y="530" width="440" height="24" rx="2" fill="#1C1917" opacity="0.03"/>
+  <!-- Project name -->
+  <text x="600" y="740" text-anchor="middle" font-family="monospace" font-size="14" fill="#A8A29E" letter-spacing="0.1em">MAXILEV</text>
+</svg>
