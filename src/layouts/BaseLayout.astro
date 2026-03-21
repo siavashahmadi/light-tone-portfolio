@@ -86,5 +86,11 @@ const ogImageURL = new URL(ogImage, Astro.site);
   <main id="main-content">
     <slot />
   </main>
+  <script>
+    import { initScrollReveal } from '../scripts/scroll-reveal.js';
+    import { initFarsiParallax } from '../scripts/farsi-parallax.js';
+    initScrollReveal();
+    initFarsiParallax();
+  </script>
 </body>
 </html>
