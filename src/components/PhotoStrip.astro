@@ -3,8 +3,8 @@
 import photos from '../data/photos.json';
 ---
 <div class="photo-strip">
-  {photos.map((photo) => (
-    <button class="photo-strip__item" data-src={photo.src} type="button">
+  {photos.map((photo, index) => (
+    <button class="photo-strip__item reveal" data-src={photo.src} data-index={index} data-alt={photo.alt} type="button" aria-label={`View ${photo.alt}`}>
       <img src={photo.src} alt={photo.alt} loading="lazy" width={photo.width} height={photo.height} />
     </button>
   ))}
