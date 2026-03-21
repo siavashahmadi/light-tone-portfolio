@@ -1,1 +1,111 @@
-/* Hero section styles */
+/* Hero section — 100vh interactive canvas */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Canvas fills the hero */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  cursor: grab;
+}
+
+#hero-canvas:active {
+  cursor: grabbing;
+}
+
+/* Static fallback (visible before JS or with reduced motion) */
+.hero-static {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  display: block;
+}
+
+.hero-farsi {
+  font-family: var(--font-farsi);
+  font-size: calc(var(--text-hero) * 1.5);
+  color: var(--farsi-color);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+  direction: rtl;
+}
+
+/* When JS is active, hide static and show canvas */
+.hero--active .hero-static {
+  display: none;
+}
+
+.hero--active #hero-canvas {
+  display: block;
+}
+
+/* Tagline — positioned at bottom of hero */
+.hero-tagline {
+  position: absolute;
+  bottom: clamp(2rem, 5vh, 4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 800ms ease 1000ms;
+}
+
+.hero--active .hero-tagline,
+.hero--reduced .hero-tagline {
+  opacity: 1;
+}
+
+/* Reduced motion: show static, hide canvas */
+@media (prefers-reduced-motion: reduce) {
+  .hero--active .hero-static {
+    display: block;
+  }
+
+  .hero--active #hero-canvas {
+    display: none;
+  }
+
+  .hero-tagline {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hero-tagline {
+    white-space: normal;
+    max-width: 90%;
+    font-size: var(--text-base);
+  }
+}
