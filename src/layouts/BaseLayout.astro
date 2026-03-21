@@ -3,14 +3,59 @@ import GridLines from '../components/GridLines.astro';
 import '../styles/global.css';
 import '../styles/hero.css';
 import '../styles/sections.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Siavash — Software Engineer',
+  description = 'Software engineer, builder of things that sometimes work. Iranian-American, based in Georgia.',
+  ogImage = '/og-image.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Siavash — Software Engineer. Builder of things that sometimes work." />
-  <title>Siavash</title>
+
+  <!-- SEO -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Siavash" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageURL} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Siavash — Software Engineer" />
+  <meta property="og:site_name" content="Siavash" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL} />
+  <meta name="twitter:image:alt" content="Siavash — Software Engineer" />
+
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Fonts -->
@@ -20,10 +65,25 @@ import '../styles/sections.css';
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Space+Grotesk:wght@400;700&family=Vazirmatn:wght@400;700&display=swap"
     rel="stylesheet"
   />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Siavash",
+    "url": Astro.site?.toString(),
+    "jobTitle": "Software Engineer",
+    "description": description,
+    "sameAs": [
+      "https://github.com/siavash",
+      "https://linkedin.com/in/siavash"
+    ]
+  })} />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <GridLines />
-  <main>
+  <main id="main-content">
     <slot />
   </main>
 </body>
