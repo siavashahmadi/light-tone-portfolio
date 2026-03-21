@@ -231,6 +231,9 @@ function setupInteraction(canvas, engine, letterData) {
   const mouse = Mouse.create(canvas);
   mouse.pixelRatio = window.devicePixelRatio || 1;
 
+  // Remove Matter.js default wheel listener — it calls preventDefault() and blocks page scrolling
+  canvas.removeEventListener('wheel', mouse.mousewheel);
+
   const mouseConstraint = MouseConstraint.create(engine, {
     mouse,
     constraint: {
