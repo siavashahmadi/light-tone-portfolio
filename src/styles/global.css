@@ -2,10 +2,17 @@
 @import url('./tokens.css');
 @import url('./reset.css');
 
+/* --- Base --- */
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-mono);
   font-weight: 300;
   font-size: var(--text-base);
+  line-height: 1.7;
   color: var(--text-primary);
   background-color: var(--surface-primary);
   overflow-x: hidden;
@@ -15,11 +22,45 @@ h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+
+p {
+  max-width: 65ch;
+}
+
+/* --- Links --- */
+
+a {
+  transition: color 200ms ease, background-size 300ms ease;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
 }
 
 a:hover {
   color: var(--accent);
+  background-size: 100% 1px;
 }
+
+/* --- Focus & Selection --- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--accent-subtle);
+  color: var(--text-primary);
+}
+
+/* --- Voice (meta/humor text) --- */
 
 .voice {
   font-family: var(--font-mono);
@@ -29,7 +70,32 @@ a:hover {
   line-height: 1.8;
 }
 
-/* Scroll reveal base state */
+/* --- Section containers --- */
+
+.section {
+  position: relative;
+  padding: var(--space-lg) var(--space-md);
+  margin-bottom: var(--section-gap);
+  z-index: 1;
+}
+
+.section-intro {
+  margin-bottom: var(--space-lg);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+/* --- Scroll reveals --- */
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -40,16 +106,77 @@ a:hover {
   transform: translateY(0);
   transition: opacity 500ms cubic-bezier(0.25, 0.1, 0.25, 1),
               transform 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 80ms);
 }
 
-/* Reduced motion */
+/* --- Grid lines --- */
+
+.grid-lines {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-lines__line {
+  width: 1px;
+  height: 100%;
+  background-color: var(--grid-line);
+}
+
+/* --- Farsi watermarks --- */
+
+.farsi-watermark {
+  position: absolute;
+  font-family: var(--font-farsi);
+  font-size: var(--text-farsi);
+  color: var(--farsi-color);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.farsi-watermark--right { right: -5%; }
+.farsi-watermark--left  { left: -5%; }
+.farsi-watermark--center {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* --- Content stacking (above grid lines) --- */
+
+.hero,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Reduced motion --- */
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;
   }
+}
 
-  .reveal.visible {
-    transition: none;
-  }
+/* --- Mobile --- */
+
+@media (max-width: 767px) {
+  .grid-lines { display: none; }
+  .section { padding: var(--space-md) var(--space-sm); }
 }
