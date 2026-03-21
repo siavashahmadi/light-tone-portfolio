@@ -1,0 +1,22 @@
+---
+// Single role entry
+interface Props {
+  role: string;
+  company: string;
+  start: string;
+  end: string;
+  description: string;
+  tech: string;
+}
+
+const { role, company, start, end, description, tech } = Astro.props;
+---
+<article class="experience-entry reveal">
+  <div class="experience-entry__header">
+    <span class="experience-entry__role">{role}</span>
+    <span class="experience-entry__dates">{start} — {end}</span>
+  </div>
+  <span class="experience-entry__company">{company}</span>
+  <p class="experience-entry__description">{description}</p>
+  <p class="experience-entry__tech">{tech}</p>
+</article>

@@ -1,0 +1,13 @@
+---
+// Resume section wrapper
+import resume from '../data/resume.json';
+import ExperienceEntry from './ExperienceEntry.astro';
+import SkillCluster from './SkillCluster.astro';
+---
+<div class="resume-block">
+  {resume.experience.map((entry) => (
+    <ExperienceEntry {...entry} />
+  ))}
+  <SkillCluster skills={resume.skills} />
+  <a href="/resume.pdf" class="resume-download reveal">↓ Download Resume</a>
+</div>

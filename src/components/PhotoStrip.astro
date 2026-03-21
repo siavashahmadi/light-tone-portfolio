@@ -1,0 +1,11 @@
+---
+// Photography horizontal scroll strip
+import photos from '../data/photos.json';
+---
+<div class="photo-strip">
+  {photos.map((photo) => (
+    <button class="photo-strip__item" data-src={photo.src} type="button">
+      <img src={photo.src} alt={photo.alt} loading="lazy" width={photo.width} height={photo.height} />
+    </button>
+  ))}
+</div>

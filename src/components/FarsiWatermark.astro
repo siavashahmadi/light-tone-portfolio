@@ -1,0 +1,12 @@
+---
+// Decorative Farsi background element
+interface Props {
+  text?: string;
+  position?: 'left' | 'right' | 'center';
+}
+
+const { text = 'سیاوش', position = 'right' } = Astro.props;
+---
+<div class={`farsi-watermark farsi-watermark--${position}`} aria-hidden="true">
+  {text}
+</div>

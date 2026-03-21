@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroToy from '../components/HeroToy.astro';
+import FarsiWatermark from '../components/FarsiWatermark.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ProjectSlab from '../components/ProjectSlab.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import PhotoLightbox from '../components/PhotoLightbox.astro';
+import ResumeBlock from '../components/ResumeBlock.astro';
+import Footer from '../components/Footer.astro';
+import projects from '../data/projects.json';
+---
+<BaseLayout>
+  <!-- 1. Hero -->
+  <HeroToy />
+
+  <!-- 2. About -->
+  <section class="section" id="about">
+    <SectionIntro label="about" />
+    <div class="about-content reveal">
+      <p>
+        Software engineer with 5+ years of experience.<br />
+        Builder of things that sometimes work.<br />
+        Iranian-American, based in Georgia.
+      </p>
+      <p>
+        Currently building MaxiLev, tinkering with home servers,<br />
+        and learning to read the language I already speak.
+      </p>
+    </div>
+    <FarsiWatermark position="right" />
+  </section>
+
+  <!-- 3. Projects -->
+  <section class="section" id="projects">
+    <SectionIntro label="projects" quip="Oh, you're still here? Cool. Here's what I've built." />
+    {projects.map((project, i) => (
+      <ProjectSlab {...project} reverse={i % 2 !== 0} />
+    ))}
+  </section>
+
+  <!-- 4. Photography -->
+  <section class="section" id="photography">
+    <SectionIntro label="photography" quip="Sometimes I point a camera at things." />
+    <PhotoStrip />
+    <PhotoLightbox />
+  </section>
+
+  <!-- 5. Resume -->
+  <section class="section" id="experience">
+    <SectionIntro label="experience" quip="The formal stuff, for the formal people." />
+    <ResumeBlock />
+  </section>
+
+  <!-- 6. Contact / Footer -->
+  <Footer />
+</BaseLayout>

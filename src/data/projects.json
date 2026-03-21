@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Decipher",
+    "description": "Rubik's Cube timer and solve analyzer",
+    "tech": "react / typescript / algorithms",
+    "url": "#",
+    "image": "/images/projects/decipher.png"
+  },
+  {
+    "name": "MaxiLev",
+    "description": "Interview strategy coordination platform",
+    "tech": "react / python / fastapi / supabase",
+    "url": "#",
+    "image": "/images/projects/maxilev.png"
+  },
+  {
+    "name": "Habit Tracker",
+    "description": "Personal productivity app, self-hosted",
+    "tech": "react / node / docker",
+    "url": "#",
+    "image": "/images/projects/habit-tracker.png"
+  }
+]

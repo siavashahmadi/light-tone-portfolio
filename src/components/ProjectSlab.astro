@@ -1,0 +1,24 @@
+---
+// Project display block
+interface Props {
+  name: string;
+  description: string;
+  tech: string;
+  url: string;
+  image: string;
+  reverse?: boolean;
+}
+
+const { name, description, tech, url, image, reverse = false } = Astro.props;
+---
+<article class={`project-slab reveal ${reverse ? 'project-slab--reverse' : ''}`}>
+  <div class="project-slab__info">
+    <h3 class="project-slab__name">{name}</h3>
+    <p class="project-slab__description">{description}</p>
+    <p class="project-slab__tech">{tech}</p>
+    <a href={url} class="project-slab__link">view project &rarr;</a>
+  </div>
+  <div class="project-slab__image">
+    <img src={image} alt={`${name} screenshot`} loading="lazy" />
+  </div>
+</article>

@@ -1,0 +1,59 @@
+/* Design tokens — all custom properties for the site */
+:root {
+  /* Surfaces */
+  --surface-primary:    #FAF7F2;
+  --surface-secondary:  #F2EDE5;
+  --surface-tertiary:   #E8E2D9;
+  --surface-inverse:    #1C1917;
+
+  /* Text */
+  --text-primary:       #1C1917;
+  --text-secondary:     #57534E;
+  --text-tertiary:      #A8A29E;
+  --text-inverse:       #FAF7F2;
+
+  /* Accent */
+  --accent:             #D4775B;
+  --accent-hover:       #C06848;
+  --accent-subtle:      #D4775B15;
+  --accent-glow:        #D4775B33;
+
+  /* Structure */
+  --grid-line:          #E8E2D9;
+  --grid-line-strong:   #D4CFC7;
+  --border:             #D4CFC7;
+  --border-strong:      #1C191720;
+
+  /* Farsi Decorative */
+  --farsi-color:        #1C191708;
+  --farsi-hover:        #D4775B12;
+
+  /* Interactive Toy */
+  --toy-fill:           #1C1917;
+  --toy-accent:         #D4775B;
+  --toy-shadow:         #1C191712;
+
+  /* Typography Scale */
+  --text-xs:    clamp(0.65rem, 0.6rem + 0.25vw, 0.75rem);
+  --text-sm:    clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+  --text-base:  clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+  --text-lg:    clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --text-xl:    clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  --text-2xl:   clamp(2rem, 1.5rem + 2.5vw, 4rem);
+  --text-hero:  clamp(3rem, 2rem + 5vw, 8rem);
+  --text-farsi: clamp(5rem, 4rem + 10vw, 18rem);
+
+  /* Spacing */
+  --space-xs:    0.5rem;
+  --space-sm:    1rem;
+  --space-md:    2rem;
+  --space-lg:    4rem;
+  --space-xl:    8rem;
+  --space-2xl:   12rem;
+  --section-gap: clamp(6rem, 5rem + 8vw, 14rem);
+
+  /* Fonts */
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-farsi:   'Vazirmatn', sans-serif;
+}

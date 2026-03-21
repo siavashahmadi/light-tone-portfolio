@@ -1,0 +1,26 @@
+[
+  {
+    "src": "/images/photos/photo-1.jpg",
+    "alt": "Photo 1",
+    "width": 1200,
+    "height": 800
+  },
+  {
+    "src": "/images/photos/photo-2.jpg",
+    "alt": "Photo 2",
+    "width": 800,
+    "height": 1200
+  },
+  {
+    "src": "/images/photos/photo-3.jpg",
+    "alt": "Photo 3",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "src": "/images/photos/photo-4.jpg",
+    "alt": "Photo 4",
+    "width": 1000,
+    "height": 1000
+  }
+]

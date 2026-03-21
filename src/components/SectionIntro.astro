@@ -1,0 +1,13 @@
+---
+// Section label + optional quip
+interface Props {
+  label: string;
+  quip?: string;
+}
+
+const { label, quip } = Astro.props;
+---
+<header class="section-intro reveal">
+  <span class="section-label">{label}</span>
+  {quip && <p class="voice">{quip}</p>}
+</header>

@@ -1,0 +1,16 @@
+---
+// Grouped skill display
+interface Props {
+  skills: Record<string, string>;
+}
+
+const { skills } = Astro.props;
+---
+<div class="skill-cluster reveal">
+  {Object.entries(skills).map(([category, items]) => (
+    <div class="skill-cluster__row">
+      <span class="skill-cluster__category">{category}</span>
+      <span class="skill-cluster__items">{items}</span>
+    </div>
+  ))}
+</div>
