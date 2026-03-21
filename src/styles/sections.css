@@ -382,3 +382,179 @@
     max-height: 65vh;
   }
 }
+
+/* --- Experience / Resume --- */
+
+#experience {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.resume-block {
+  margin-left: max(var(--space-md), 10%);
+  margin-right: auto;
+  max-width: 65ch;
+}
+
+/* --- Experience Entry --- */
+
+.experience-entry {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.experience-entry:last-of-type {
+  border-bottom: none;
+}
+
+.experience-entry__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.experience-entry__role {
+  font-weight: 700;
+  font-size: var(--text-base);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.experience-entry__dates {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.experience-entry__company {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}
+
+.experience-entry__description {
+  font-weight: 300;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  margin-top: var(--space-sm);
+  max-width: 65ch;
+  line-height: 1.7;
+}
+
+.experience-entry__tech {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+  margin-top: var(--space-sm);
+}
+
+/* --- Skill Cluster --- */
+
+.skill-cluster {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
+}
+
+.skill-cluster__row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  align-items: baseline;
+}
+
+.skill-cluster__category {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.skill-cluster__items {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* --- Download Button --- */
+
+.resume-download {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  background-color: transparent;
+  background-image: none;
+  text-decoration: none;
+  transition: background-color 200ms ease,
+              color 200ms ease,
+              border-color 200ms ease;
+}
+
+.resume-download:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+  background-image: none;
+  background-size: 0;
+}
+
+.resume-download:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Experience: Tablet --- */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .resume-block {
+    margin-left: max(var(--space-md), 5%);
+  }
+
+  .skill-cluster__row {
+    grid-template-columns: 8rem 1fr;
+  }
+}
+
+/* --- Experience: Mobile --- */
+
+@media (max-width: 767px) {
+  #experience {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
+  .resume-block {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: none;
+  }
+
+  .experience-entry__header {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .experience-entry__dates {
+    margin-top: 0.25rem;
+  }
+
+  .skill-cluster__row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .resume-download {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+}

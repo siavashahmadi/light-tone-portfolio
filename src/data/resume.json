@@ -3,10 +3,26 @@
     {
       "role": "Software Engineer",
       "company": "Company Name",
-      "start": "2022",
-      "end": "2024",
-      "description": "Built distributed systems, designed APIs, led migration from monolith to microservices.",
+      "start": "2023",
+      "end": "Present",
+      "description": "Building distributed systems and designing APIs. Leading migration from monolith to microservices architecture, improving deployment velocity and system reliability.",
       "tech": "python / fastapi / postgresql / redis / docker"
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Company Name",
+      "start": "2021",
+      "end": "2023",
+      "description": "Built full-stack web applications and internal tools. Designed and implemented RESTful APIs serving thousands of daily requests.",
+      "tech": "react / typescript / node.js / postgresql"
+    },
+    {
+      "role": "Junior Developer",
+      "company": "Company Name",
+      "start": "2019",
+      "end": "2021",
+      "description": "Developed frontend features, wrote automated tests, and contributed to CI/CD pipeline improvements.",
+      "tech": "javascript / react / python / git"
     }
   ],
   "skills": {
