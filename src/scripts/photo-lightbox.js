@@ -6,6 +6,7 @@ export function initPhotoLightbox() {
   const lightbox = document.getElementById('lightbox');
   if (!lightbox) return;
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lightboxImage = lightbox.querySelector('.lightbox__image');
   const closeBtn = lightbox.querySelector('.lightbox__close');
   const prevBtn = lightbox.querySelector('.lightbox__prev');
@@ -34,6 +35,7 @@ export function initPhotoLightbox() {
     updateImage();
     lightbox.removeAttribute('hidden');
     lightbox.classList.add('lightbox--active');
+    if (reducedMotion) lightbox.style.opacity = '1';
     document.body.style.overflow = 'hidden';
     isOpen = true;
     requestAnimationFrame(() => closeBtn.focus());

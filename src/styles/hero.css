@@ -109,3 +109,19 @@
     font-size: var(--text-base);
   }
 }
+
+/* Mobile landscape */
+@media (max-width: 767px) and (orientation: landscape) {
+  .hero {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .hero-tagline {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    padding: var(--space-md) var(--space-sm);
+  }
+}

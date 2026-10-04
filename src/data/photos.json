@@ -1,25 +1,25 @@
 [
   {
     "src": "/images/photos/photo-1.jpg",
-    "alt": "Photo 1",
+    "alt": "Golden hour light over a city skyline",
     "width": 1200,
     "height": 800
   },
   {
     "src": "/images/photos/photo-2.jpg",
-    "alt": "Photo 2",
+    "alt": "Close-up of weathered stone texture",
     "width": 800,
     "height": 1200
   },
   {
     "src": "/images/photos/photo-3.jpg",
-    "alt": "Photo 3",
+    "alt": "Mountain trail winding through autumn foliage",
     "width": 1200,
     "height": 900
   },
   {
     "src": "/images/photos/photo-4.jpg",
-    "alt": "Photo 4",
+    "alt": "Street scene with long shadows at dusk",
     "width": 1000,
     "height": 1000
   }

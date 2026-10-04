@@ -16,7 +16,10 @@ const { name, description, tech, url, image, reverse = false } = Astro.props;
     <h3 class="project-slab__name">{name}</h3>
     <p class="project-slab__description">{description}</p>
     <p class="project-slab__tech">{tech}</p>
-    <a href={url} class="project-slab__link">view project &rarr;</a>
+    {url !== '#'
+      ? <a href={url} class="project-slab__link">view project &rarr;</a>
+      : <span class="project-slab__link project-slab__link--placeholder">coming soon</span>
+    }
   </div>
   <div class="project-slab__image">
     <img src={image} alt={`${name} screenshot`} loading="lazy" onerror="this.style.display='none'" />
