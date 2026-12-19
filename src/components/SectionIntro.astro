@@ -8,6 +8,6 @@ interface Props {
 const { label, quip } = Astro.props;
 ---
 <header class="section-intro reveal">
-  <span class="section-label">{label}</span>
+  <h2 class="section-label">{label}</h2>
   {quip && <p class="voice">{quip}</p>}
 </header>
